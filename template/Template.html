@@ -4,34 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LXX – [Questname] | OOPoria</title>
-
   <!--
-    ══════════════════════════════════════════════════════════════
     ENTWICKLUNGS-TEMPLATE  –  Blaupause für alle Lektionsseiten
-    ──────────────────────────────────────────────────────────────
+    ────────────────────────────────────────────────────────────
     Produktions-Checkliste (lektionen/LXX.html):
       ☐  <style>   ←  Inhalt von styles.css einfügen
       ☐  <script>  ←  Inhalt von default.js  einfügen
       ☐  Keine externen Links / CDNs
-      ☐  Alle 14 Pflichtbausteine vorhanden (siehe Kommentare)
-    ══════════════════════════════════════════════════════════════
+      ☐  Alle 14 Pflichtbausteine vorhanden
   -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="ooporia-page">
 
-  <!-- ════════ [1] QUEST-HEADER ════════════════════════════════ -->
+  <!-- ══ [1] QUEST-HEADER ════════════════════════════════════════ -->
   <header class="quest-header">
     <div class="quest-meta">
       <span class="quest-number">Lektion XX</span>
       <span class="quest-xp-badge">⚡ XX XP</span>
     </div>
     <h1 class="quest-title">[Questname]</h1>
-    <p class="quest-subtitle">[Thema] – [kurze Beschreibung]</p>
+    <p class="quest-subtitle">[Thema] – [Kurzbeschreibung]</p>
   </header>
 
-  <!-- ════════ NAVIGATIONSLEISTE ═══════════════════════════════ -->
+  <!-- ══ NAVIGATION ══════════════════════════════════════════════ -->
   <nav class="quest-nav">
     <a href="#story">📖 Story</a>
     <a href="#goals">🎯 Lernziele</a>
@@ -48,7 +45,7 @@
 
   <main class="quest-body">
 
-    <!-- XP-Fortschrittsleiste: data-xp-percent = Anteil am Gesamt-XP -->
+    <!-- XP-Leiste: data-xp-percent = Anteil am Gesamt-XP (0–100) -->
     <div class="xp-bar-section">
       <span class="xp-label">⚡ XP dieser Lektion</span>
       <div class="xp-track">
@@ -57,64 +54,69 @@
       <span class="xp-count">0 / XX XP</span>
     </div>
 
-    <!-- ════════ [3] STORY ═══════════════════════════════════════ -->
+    <!-- ══ [3] STORY ═══════════════════════════════════════════════ -->
     <section id="story">
       <h2><span class="section-icon">📖</span> Quest-Einstieg</h2>
       <div class="story-section">
-        <p>[Narrativer Einstieg, 3–5 Sätze, Bezug zu OOPoria und TutHor.]</p>
+        <p>[Narrativer Einstieg – 3 bis 5 Sätze. Bezug zu OOPoria und TutHor herstellen.]</p>
+        <p><strong>[Letzter Satz als dramatischer Call-to-Action.]</strong></p>
       </div>
     </section>
 
-    <!-- ════════ [4] LERNZIELE ═══════════════════════════════════ -->
+    <!-- ══ [4] LERNZIELE ═══════════════════════════════════════════ -->
     <section id="goals">
       <h2><span class="section-icon">🎯</span> Lernziele</h2>
       <div class="goals-section">
         <ul>
-          <li>[Lernziel 1 – z.B. „erklären können, was X ist"]</li>
-          <li>[Lernziel 2]</li>
-          <li>[Lernziel 3]</li>
+          <li>[Lernziel 1 – Operator: „erklären können, was X ist"]</li>
+          <li>[Lernziel 2 – Operator: „anwenden"]</li>
+          <li>[Lernziel 3 – Operator: „implementieren"]</li>
         </ul>
       </div>
     </section>
 
-    <!-- ════════ [5] VORKENNTNISSE ═══════════════════════════════ -->
+    <!-- ══ [5] VORKENNTNISSE ═══════════════════════════════════════ -->
     <section id="prereq">
       <h2><span class="section-icon">📚</span> Vorkenntnisse</h2>
       <div class="prereq-section">
         <span class="prereq-icon">🗡️</span>
         <ul>
-          <li>[Vorausgesetztes Konzept aus Lektion N–1]</li>
-          <li>[Weiteres Vorwissen]</li>
+          <li>[Konzept aus Lektion N–1]</li>
+          <li>[Weiteres benötigtes Vorwissen]</li>
         </ul>
       </div>
     </section>
 
     <hr class="divider">
 
-    <!-- ════════ [6] FACHLICHER INHALT ══════════════════════════ -->
+    <!-- ══ [6] FACHLICHER INHALT ══════════════════════════════════ -->
     <section id="content">
       <h2><span class="section-icon">🧠</span> Fachlicher Inhalt</h2>
 
       <h3>[Unterabschnitt 1]</h3>
-      <p>[Fachtext, 150–400 Wörter gesamt, klar und präzise.]</p>
+      <p>[Fachtext. Gesamt 150–400 Wörter, klar und präzise.]</p>
 
-      <!-- Callout-Typen: callout-info | callout-warn | callout-magic | callout-tip -->
+      <!-- Callout-Varianten: callout-info | callout-warn | callout-magic | callout-tip -->
       <div class="callout callout-magic">
-        <strong>🪄 Analogie:</strong> [Bezug zur Spielwelt OOPoria]
+        <strong>🪄 Analogie:</strong> [Bezug zu OOPoria / Spielwelt]
       </div>
 
       <h3>[Unterabschnitt 2]</h3>
       <p>[Weiterer Fachtext.]</p>
 
       <div class="callout callout-warn">
-        <strong>⚠️ Häufiger Fehler:</strong> [Kurzer Hinweis auf typischen Fehler]
+        <strong>⚠️ Achtung:</strong> [Typischer Fehler oder wichtiger Hinweis]
       </div>
     </section>
 
-    <!-- ════════ [7] CODEBEISPIEL ════════════════════════════════ -->
+    <!-- ══ [7] CODEBEISPIEL ═══════════════════════════════════════ -->
     <section id="code">
       <h2><span class="section-icon">💻</span> Codebeispiel</h2>
 
+      <!--
+        WICHTIG: Code als reinen Text schreiben – kein manuelles HTML-Escaping!
+        data-lang="java" aktiviert das Syntax-Highlighting in default.js.
+      -->
       <div class="code-block-wrap">
         <div class="code-block-header">
           <div class="code-dots">
@@ -125,16 +127,12 @@
           <span class="code-lang">Java</span>
           <button class="copy-btn" type="button">Kopieren</button>
         </div>
-        <!--
-          data-lang="java"  →  aktiviert Syntax-Highlighting in default.js
-          Inhalt als reinen Text schreiben, KEIN manuelles HTML-Escaping nötig.
-        -->
         <pre class="code-content" data-lang="java">public class Beispiel {
 
-    private String name;
+    private String name;  // Attribut: private kapselt den Zustand
 
     public Beispiel(String name) {
-        this.name = name; // this unterscheidet Attribut von Parameter
+        this.name = name; // 'this' unterscheidet Attribut vom Parameter
     }
 
     public String getName() {
@@ -146,37 +144,37 @@
 
     <hr class="divider">
 
-    <!-- ════════ [8] AUFGABE 1 ═══════════════════════════════════ -->
+    <!-- ══ [8] AUFGABE 1 ══════════════════════════════════════════ -->
     <section id="task1">
       <h2><span class="section-icon">⚔️</span> Aufgaben</h2>
 
-      <!-- task-number Klassen: easy (grün) | medium (orange) | hard (rot) -->
+      <!-- Schwierigkeit: easy=grün | medium=orange | hard=rot -->
       <div class="task-section">
         <div class="task-header">
           <span class="task-number easy">1</span>
-          <span class="task-title">[Aufgabentitel] (leicht)</span>
+          <span class="task-title">[Aufgabentitel] – leicht</span>
           <span class="task-xp">20 XP</span>
         </div>
         <div class="task-body">
           <span class="task-type-badge">Multiple Choice · Quiz</span>
-          <p>[Aufgabenstellung. Wird als Moodle-Quiz konfiguriert → quizzes/LXX-quiz.xml]</p>
+          <p>[Aufgabenstellung. → Moodle-Quiz, Datei: quizzes/LXX-quiz.xml]</p>
         </div>
       </div>
 
-      <!-- ════════ [9] AUFGABE 2 ═══════════════════════════════ -->
+      <!-- ══ [9] AUFGABE 2 ══════════════════════════════════════ -->
       <div class="task-section" id="task2">
         <div class="task-header">
           <span class="task-number medium">2</span>
-          <span class="task-title">[Aufgabentitel] (mittel)</span>
+          <span class="task-title">[Aufgabentitel] – mittel</span>
           <span class="task-xp">30 XP</span>
         </div>
         <div class="task-body">
           <span class="task-type-badge">Code Assignment</span>
-          <p>[Aufgabenstellung. Abgabe als .java-Datei über Moodle Assignment.]</p>
+          <p>[Aufgabenstellung. → Moodle Assignment, Abgabe als .java-Datei]</p>
         </div>
       </div>
 
-      <!-- ════════ [10] AUFGABE 3 ══════════════════════════════ -->
+      <!-- ══ [10] AUFGABE 3 – FEHLERSUCHE ══════════════════════ -->
       <div class="task-section" id="task3">
         <div class="task-header">
           <span class="task-number hard">3</span>
@@ -185,8 +183,7 @@
         </div>
         <div class="task-body">
           <span class="task-type-badge">Fehlersuche</span>
-          <p>[Aufgabenstellung. Fehlerhaften Code zeigen:]</p>
-
+          <p>Finde und korrigiere den Fehler im folgenden Code:</p>
           <div class="code-block-wrap">
             <div class="code-block-header">
               <div class="code-dots">
@@ -197,30 +194,33 @@
               <span class="code-lang">Java – Fehlerhafte Version</span>
               <button class="copy-btn" type="button">Kopieren</button>
             </div>
-            <pre class="code-content" data-lang="java">// Fehlerhafter Code hier einfügen</pre>
+            <pre class="code-content" data-lang="java">// Fehlerhaften Code hier einfügen</pre>
           </div>
+          <p>[Leitfrage zur Fehlerkorrektur.]</p>
         </div>
       </div>
     </section>
 
-    <!-- ════════ [11] BONUSQUEST ══════════════════════════════════ -->
+    <!-- ══ [11] BONUSQUEST ════════════════════════════════════════ -->
     <section id="bonus">
       <h2><span class="section-icon">⭐</span> Bonusquest</h2>
       <div class="bonus-section">
-        <h3 style="color:var(--gold); margin-top:0;">[Bonustitel] (20 XP)</h3>
-        <p>[Erweiterungsaufgabe – optional, für schnelle Lernende.]</p>
+        <h3 style="color:var(--gold); margin-top:0; font-size:16px; text-transform:none; letter-spacing:0;">
+          [Bonustitel] (20 XP)
+        </h3>
+        <p>[Erweiterungsaufgabe für schnelle Lernende.]</p>
         <div class="callout callout-magic" style="font-size:13px;">
-          <strong>+15 XP Bonus</strong> für [kreatives Zusatzkriterium].
+          <strong>+15 XP Bonus</strong> für [kreatives Zusatzkriterium aus der Spielwelt].
         </div>
       </div>
     </section>
 
     <hr class="divider">
 
-    <!-- ════════ [12] HÄUFIGE FEHLER ═════════════════════════════ -->
+    <!-- ══ [12] HÄUFIGE FEHLER ════════════════════════════════════ -->
     <section id="errors">
       <h2><span class="section-icon">⚠️</span> Häufige Fehler</h2>
-      <div class="accordion">
+      <div class="accordion errors-acc">
         <button class="accordion-trigger" type="button">
           <span class="acc-icon">🐛</span>
           <span class="acc-label">Typische Fehler – aufklappen</span>
@@ -228,7 +228,7 @@
         </button>
         <div class="accordion-body">
           <ul class="error-list">
-            <li>[Fehler 1 – Beschreibung und Korrektur]</li>
+            <li>[Fehler 1 mit Erklärung und Korrektur]</li>
             <li>[Fehler 2]</li>
             <li>[Fehler 3]</li>
           </ul>
@@ -236,10 +236,10 @@
       </div>
     </section>
 
-    <!-- ════════ [13] REFLEXION ═══════════════════════════════════ -->
+    <!-- ══ [13] REFLEXION ═════════════════════════════════════════ -->
     <section id="reflection">
       <h2><span class="section-icon">🔮</span> Reflexion &amp; Zusammenfassung</h2>
-      <div class="accordion">
+      <div class="accordion reflect-acc">
         <button class="accordion-trigger" type="button">
           <span class="acc-icon">💡</span>
           <span class="acc-label">Was habe ich gelernt? – aufklappen</span>
@@ -247,12 +247,12 @@
         </button>
         <div class="accordion-body">
           <div class="reflection-body">
-            <p>[Kurze Zusammenfassung der Kernkonzepte in 2–4 Sätzen.]</p>
+            <p>[Kurze Zusammenfassung der Kernkonzepte, 2–4 Sätze.]</p>
             <table>
               <thead><tr><th>Begriff</th><th>Bedeutung</th></tr></thead>
               <tbody>
-                <tr><td><code>[Begriff 1]</code></td><td>[Erklärung]</td></tr>
-                <tr><td><code>[Begriff 2]</code></td><td>[Erklärung]</td></tr>
+                <tr><td><code>[Begriff]</code></td><td>[Erklärung]</td></tr>
+                <tr><td><code>[Begriff]</code></td><td>[Erklärung]</td></tr>
               </tbody>
             </table>
           </div>
@@ -260,12 +260,12 @@
       </div>
     </section>
 
-    <!-- ════════ [14] AUSBLICK ════════════════════════════════════ -->
+    <!-- ══ [14] AUSBLICK ══════════════════════════════════════════ -->
     <div class="outlook-section">
       <span class="outlook-arrow">➡️</span>
       <div class="outlook-text">
         <strong>Nächste Quest</strong>
-        <p style="margin:0;">[Vorschau auf Lektion N+1 mit Story-Brücke.]</p>
+        <p style="margin:0;">[Vorschau auf Lektion N+1 mit Story-Brücke zu OOPoria.]</p>
       </div>
     </div>
 
@@ -275,13 +275,9 @@
     TutHor rettet OOPoria &nbsp;·&nbsp; Lektion XX von 11 &nbsp;·&nbsp; XX XP
   </footer>
 
-</div><!-- /.ooporia-page -->
+</div>
 
-<!--
-  Entwicklung:  externes JS (diese Datei)
-  Produktion:   Inhalt von default.js vollständig hier einfügen:
-  <script> … </script>
--->
+<!-- Entwicklung: externes JS | Produktion: Inhalt von default.js hier einfügen -->
 <script src="default.js"></script>
 </body>
 </html>
