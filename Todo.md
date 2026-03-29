@@ -7,21 +7,18 @@ Basis: [Pflichtenheft](pflichtenheft.md) | [Lastenheft](javaKurs.md)
 
 ## Phase 1 – Fundament
 
-- [ ] **Projektstruktur anlegen** ✅  
+- [x] **Projektstruktur anlegen** ✅  
   Ordner und Platzhalter-Dateien gemäß Pflichtenheft Abschnitt 9.3 erstellt.
+
+- [x] **HTML-Template entwickeln** ✅  
+  `template/Template.html` + `template/styles.css` + `template/default.js`
+  - Fantasy-RPG-Theme (Dark-Navy, Gold, Lila)
+  - Java-Syntax-Highlighting (Single-Pass-Tokenizer, kein CDN)
+  - Copy-Button, Accordion, XP-Balken-Animation, Active-Nav
+  - Responsive Layout; Template als kurze Blaupause mit Platzhaltern
 
 - [ ] **README.md erstellen**  
   Kurzbeschreibung, Plugin-Liste, Setup-Anleitung, Lizenz.
-
-- [ ] **HTML-Template entwickeln**  
-  Basis-Template mit embedded CSS + JS für alle Lektionsseiten:
-  - Farbpalette und Typografie (konsistentes Design)
-  - Dark-styled Codeblöcke mit Java-Syntax-Highlighting
-  - Copy-Button für Codebeispiele
-  - Accordion für „Häufige Fehler" und Reflexion
-  - XP-Fortschrittsanzeige (rein visuell)
-  - Responsive Layout (Desktop + Tablet)
-  - **Keine externen Abhängigkeiten** (kein CDN, kein externes CSS/JS)
 
 ---
 
