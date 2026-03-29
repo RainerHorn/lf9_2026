@@ -27,6 +27,7 @@ Jede Lektion ist eine Quest. Lernende sammeln XP, steigen in Levels auf und erha
 ## Sprachliche und didaktische Vorgaben
 
 - Sprache: **Deutsch**
+- Formale Anrede: „Sie“ (Höflichkeitsform)
 - Ton: klar, präzise, motivierend – **nicht kindlich**; geeignet für Berufsschule und Hochschuleinstieg
 - Story-Texte: immer Bezug zu OOPoria, TutHor und der aktuellen Quest herstellen
 - Fachbegriffe: korrekt (kein „Operator Overloading" in Java – heißt **Methoden überladen**)
