@@ -17,8 +17,8 @@ Basis: [Pflichtenheft](pflichtenheft.md) | [Lastenheft](javaKurs.md)
   - Copy-Button, Accordion, XP-Balken-Animation, Active-Nav
   - Responsive Layout; Template als kurze Blaupause mit Platzhaltern
 
-- [ ] **README.md erstellen**  
-  Kurzbeschreibung, Plugin-Liste, Setup-Anleitung, Lizenz.
+- [x] **README.md erstellen** ✅  
+  Kurzbeschreibung, Kursstruktur, Plugin-Liste, Moodle-Setup, Java-Compile-Anleitung.
 
 ---
 
