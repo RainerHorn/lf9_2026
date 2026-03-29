@@ -79,69 +79,126 @@
     }, 300);
   }
 
-  /* ── 4. Java Syntax-Highlighting ────────────────────────────── */
-  var JAVA_KEYWORDS = [
-    'public', 'private', 'protected', 'static', 'final', 'abstract',
-    'class', 'interface', 'enum', 'extends', 'implements', 'new',
-    'return', 'void', 'this', 'super', 'if', 'else', 'for', 'while',
-    'do', 'switch', 'case', 'break', 'continue', 'try', 'catch',
-    'finally', 'throw', 'throws', 'import', 'package', 'instanceof',
-    'null', 'true', 'false'
-  ];
+  /* ── 4. Java Syntax-Highlighting (Single-Pass-Tokenizer) ────── */
+  /*
+   * Wichtig: Kein Regex-über-Regex-Ansatz – jedes Zeichen wird genau einmal
+   * verarbeitet. So können keine span-Attribute versehentlich erneut gematcht
+   * werden (z.B. 'class' in class="kw" oder 'str' in class="str").
+   */
+  var JAVA_KEYWORDS = new Set([
+    'public','private','protected','static','final','abstract',
+    'class','interface','enum','extends','implements','new',
+    'return','void','this','super','if','else','for','while',
+    'do','switch','case','break','continue','try','catch',
+    'finally','throw','throws','import','package','instanceof',
+    'null','true','false','var','record','sealed','permits'
+  ]);
 
-  var JAVA_TYPES = [
-    'String', 'int', 'long', 'double', 'float', 'boolean', 'char',
-    'byte', 'short', 'Integer', 'Long', 'Double', 'Boolean',
-    'Object', 'List', 'ArrayList', 'Map', 'HashMap', 'Set',
-    'HashSet', 'System', 'Math', 'Scanner', 'StringBuilder'
-  ];
+  var JAVA_TYPES = new Set([
+    'String','int','long','double','float','boolean','char',
+    'byte','short','Integer','Long','Double','Float','Boolean','Char',
+    'Object','List','ArrayList','Map','HashMap','Set','HashSet',
+    'System','Math','Scanner','StringBuilder','Optional','Stream'
+  ]);
 
-  function escapeHtml(text) {
-    return text
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+  function esc(ch) {
+    if (ch === '&') return '&amp;';
+    if (ch === '<') return '&lt;';
+    if (ch === '>') return '&gt;';
+    if (ch === '"') return '&quot;';
+    return ch;
+  }
+
+  function escStr(s) {
+    return s.split('').map(esc).join('');
+  }
+
+  function span(cls, text) {
+    return '<span class="' + cls + '">' + escStr(text) + '</span>';
   }
 
   function highlightJava(code) {
-    /* Sicherheitshalber HTML escapen bevor wir Spans einfügen */
-    var result = escapeHtml(code);
+    var out = '';
+    var i   = 0;
+    var len = code.length;
 
-    /* Einzeilige Kommentare */
-    result = result.replace(/(\/\/[^\n]*)/g, '<span class="cmt">$1</span>');
+    while (i < len) {
+      var ch  = code[i];
+      var ch2 = code[i + 1];
 
-    /* Block-Kommentare */
-    result = result.replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="cmt">$1</span>');
+      /* Einzeiliger Kommentar // */
+      if (ch === '/' && ch2 === '/') {
+        var end = code.indexOf('\n', i);
+        if (end === -1) end = len;
+        out += span('cmt', code.slice(i, end));
+        i = end;
 
-    /* Strings (nur außerhalb von bereits markierten Spans) */
-    result = result.replace(/("(?:[^"\\]|\\.)*")/g, '<span class="str">$1</span>');
+      /* Block-Kommentar /* */ }
+      } else if (ch === '/' && ch2 === '*') {
+        var end = code.indexOf('*/', i + 2);
+        end = end === -1 ? len : end + 2;
+        out += span('cmt', code.slice(i, end));
+        i = end;
 
-    /* Annotationen */
-    result = result.replace(/(@\w+)/g, '<span class="ann">$1</span>');
+      /* String-Literal " */
+      } else if (ch === '"') {
+        var j = i + 1;
+        while (j < len) {
+          if (code[j] === '\\') { j += 2; continue; }
+          if (code[j] === '"')  { j++;    break;    }
+          j++;
+        }
+        out += span('str', code.slice(i, j));
+        i = j;
 
-    /* Keywords */
-    JAVA_KEYWORDS.forEach(function (kw) {
-      var re = new RegExp('(?<![\\w.])(' + kw + ')(?![\\w])', 'g');
-      result = result.replace(re, '<span class="kw">$1</span>');
-    });
+      /* Zeichen-Literal ' */
+      } else if (ch === "'") {
+        var j = i + 1;
+        while (j < len) {
+          if (code[j] === '\\') { j += 2; continue; }
+          if (code[j] === "'")  { j++;    break;    }
+          j++;
+        }
+        out += span('str', code.slice(i, j));
+        i = j;
 
-    /* Typen */
-    JAVA_TYPES.forEach(function (t) {
-      var re = new RegExp('(?<![\\w.])(' + t + ')(?![\\w])', 'g');
-      result = result.replace(re, '<span class="typ">$1</span>');
-    });
+      /* Annotation @ */
+      } else if (ch === '@') {
+        var j = i + 1;
+        while (j < len && /\w/.test(code[j])) j++;
+        out += span('ann', code.slice(i, j));
+        i = j;
 
-    /* Zahlen */
-    result = result.replace(/(?<!["\w])(\b\d+\.?\d*[LlFfDd]?\b)/g, '<span class="num">$1</span>');
+      /* Wort (Keyword, Typ oder Bezeichner) */
+      } else if (/[a-zA-Z_$]/.test(ch)) {
+        var j = i;
+        while (j < len && /[\w$]/.test(code[j])) j++;
+        var word = code.slice(i, j);
+        if (JAVA_KEYWORDS.has(word))      out += span('kw',  word);
+        else if (JAVA_TYPES.has(word))    out += span('typ', word);
+        else                              out += escStr(word);
+        i = j;
 
-    return result;
+      /* Zahl */
+      } else if (/\d/.test(ch) || (ch === '.' && /\d/.test(ch2 || ''))) {
+        var j = i;
+        while (j < len && /[\d.xXbBoOlLfFdD_]/.test(code[j])) j++;
+        out += span('num', code.slice(i, j));
+        i = j;
+
+      /* Alles andere – zeichenweise escapen */
+      } else {
+        out += esc(ch);
+        i++;
+      }
+    }
+    return out;
   }
 
   function initHighlighting() {
     document.querySelectorAll('pre.code-content[data-lang="java"]').forEach(function (pre) {
-      var raw = pre.textContent || pre.innerText;
-      pre.innerHTML = highlightJava(raw);
+      /* textContent liefert den rohen Text ohne HTML-Entities */
+      pre.innerHTML = highlightJava(pre.textContent);
     });
   }
 

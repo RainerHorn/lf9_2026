@@ -3,39 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>L01 – TutHor wird geboren | OOPoria</title>
+  <title>LXX – [Questname] | OOPoria</title>
 
   <!--
-    ENTWICKLUNGS-TEMPLATE
     ══════════════════════════════════════════════════════════════
-    Diese Datei verlinkt styles.css und default.js für die Entwicklung.
-    Beim Erstellen der finalen Moodle-Seiten werden beide Dateien
-    vollständig als <style>- und <script>-Block eingebettet –
-    keine externen Abhängigkeiten in der Produktionsdatei!
+    ENTWICKLUNGS-TEMPLATE  –  Blaupause für alle Lektionsseiten
+    ──────────────────────────────────────────────────────────────
+    Produktions-Checkliste (lektionen/LXX.html):
+      ☐  <style>   ←  Inhalt von styles.css einfügen
+      ☐  <script>  ←  Inhalt von default.js  einfügen
+      ☐  Keine externen Links / CDNs
+      ☐  Alle 14 Pflichtbausteine vorhanden (siehe Kommentare)
     ══════════════════════════════════════════════════════════════
   -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
 <div class="ooporia-page">
 
-  <!-- ════════════════════════════════════════════════════════════
-       1. QUEST-HEADER
-       ════════════════════════════════════════════════════════════ -->
+  <!-- ════════ [1] QUEST-HEADER ════════════════════════════════ -->
   <header class="quest-header">
     <div class="quest-meta">
-      <span class="quest-number">Lektion 01</span>
-      <span class="quest-xp-badge">⚡ 50 XP</span>
+      <span class="quest-number">Lektion XX</span>
+      <span class="quest-xp-badge">⚡ XX XP</span>
     </div>
-    <h1 class="quest-title">TutHor wird geboren</h1>
-    <p class="quest-subtitle">Klassen &amp; Objekte – Der erste Baustein von OOPoria</p>
+    <h1 class="quest-title">[Questname]</h1>
+    <p class="quest-subtitle">[Thema] – [kurze Beschreibung]</p>
   </header>
 
-  <!-- ════════════════════════════════════════════════════════════
-       2. NAVIGATIONSLEISTE
-       ════════════════════════════════════════════════════════════ -->
-  <nav class="quest-nav" aria-label="Seitennavigation">
+  <!-- ════════ NAVIGATIONSLEISTE ═══════════════════════════════ -->
+  <nav class="quest-nav">
     <a href="#story">📖 Story</a>
     <a href="#goals">🎯 Lernziele</a>
     <a href="#prereq">📚 Vorkenntnisse</a>
@@ -49,131 +46,72 @@
     <a href="#reflection">🔮 Reflexion</a>
   </nav>
 
-  <!-- ════════════════════════════════════════════════════════════
-       SEITEN-BODY
-       ════════════════════════════════════════════════════════════ -->
   <main class="quest-body">
 
-    <!-- XP-Fortschrittsleiste -->
+    <!-- XP-Fortschrittsleiste: data-xp-percent = Anteil am Gesamt-XP -->
     <div class="xp-bar-section">
       <span class="xp-label">⚡ XP dieser Lektion</span>
       <div class="xp-track">
-        <!-- data-xp-percent: wie viel Prozent des Gesamt-XP diese Lektion ausmacht -->
-        <div class="xp-fill" data-xp-percent="56" style="width:0%"></div>
+        <div class="xp-fill" data-xp-percent="0" style="width:0%"></div>
       </div>
-      <span class="xp-count">0 / 50 XP</span>
+      <span class="xp-count">0 / XX XP</span>
     </div>
 
-    <!-- ── 3. STORY ─────────────────────────────────────────────── -->
+    <!-- ════════ [3] STORY ═══════════════════════════════════════ -->
     <section id="story">
       <h2><span class="section-icon">📖</span> Quest-Einstieg</h2>
-
       <div class="story-section">
-        <p>
-          OOPoria liegt im Schatten des Bug-Drachen. Dörfer brennen, Programme stürzen ab –
-          und niemand weiß warum. Die alten Meister der Ordnung haben lange gewarnt:
-          <em>Ohne Struktur keine Stabilität, ohne Klassen keine Helden.</em>
-        </p>
-        <p>
-          Doch das Schicksal von OOPoria liegt in deinen Händen. Du wirst TutHor erschaffen –
-          einen Helden aus reinem Quellcode. Doch bevor du das erste Objekt in die Welt rufst,
-          musst du verstehen: Was ist eine Klasse? Was ist ein Objekt?
-          Und wie wird aus einem Bauplan ein lebendiger Held?
-        </p>
-        <p>
-          <strong>Deine erste Quest hat begonnen.</strong>
-        </p>
+        <p>[Narrativer Einstieg, 3–5 Sätze, Bezug zu OOPoria und TutHor.]</p>
       </div>
     </section>
 
-    <!-- ── 4. LERNZIELE ─────────────────────────────────────────── -->
+    <!-- ════════ [4] LERNZIELE ═══════════════════════════════════ -->
     <section id="goals">
       <h2><span class="section-icon">🎯</span> Lernziele</h2>
-
       <div class="goals-section">
         <ul>
-          <li>erklären können, was eine <strong>Klasse</strong> in Java ist</li>
-          <li>erklären können, was ein <strong>Objekt</strong> ist und wie es aus einer Klasse entsteht</li>
-          <li>einfache <strong>Attribute</strong> mit korrekten Zugriffsmodifikatoren definieren</li>
-          <li>einen <strong>Konstruktor</strong> verstehen und schreiben</li>
-          <li>ein erstes Objekt in Java mit <code>new</code> erzeugen</li>
+          <li>[Lernziel 1 – z.B. „erklären können, was X ist"]</li>
+          <li>[Lernziel 2]</li>
+          <li>[Lernziel 3]</li>
         </ul>
       </div>
     </section>
 
-    <!-- ── 5. VORKENNTNISSE ─────────────────────────────────────── -->
+    <!-- ════════ [5] VORKENNTNISSE ═══════════════════════════════ -->
     <section id="prereq">
       <h2><span class="section-icon">📚</span> Vorkenntnisse</h2>
-
       <div class="prereq-section">
         <span class="prereq-icon">🗡️</span>
-        <div>
-          <p style="margin-bottom:6px; color: var(--text-secondary); font-size:14px;">
-            Für diese Quest benötigst du:
-          </p>
-          <ul>
-            <li>Variablen und Datentypen (<code>int</code>, <code>String</code>, …)</li>
-            <li>Grundaufbau eines Java-Programms (<code>main</code>-Methode)</li>
-            <li>Bedingte Anweisungen und Schleifen (hilfreich, aber nicht zwingend)</li>
-          </ul>
-        </div>
+        <ul>
+          <li>[Vorausgesetztes Konzept aus Lektion N–1]</li>
+          <li>[Weiteres Vorwissen]</li>
+        </ul>
       </div>
     </section>
 
     <hr class="divider">
 
-    <!-- ── 6. FACHLICHER INHALT ──────────────────────────────────── -->
+    <!-- ════════ [6] FACHLICHER INHALT ══════════════════════════ -->
     <section id="content">
       <h2><span class="section-icon">🧠</span> Fachlicher Inhalt</h2>
 
-      <h3>Was ist eine Klasse?</h3>
-      <p>
-        Eine <strong>Klasse</strong> ist ein Bauplan. Sie beschreibt, welche Eigenschaften
-        (<em>Attribute</em>) und welches Verhalten (<em>Methoden</em>) ein Objekt haben soll.
-        Die Klasse selbst ist noch kein konkretes Objekt – sie ist nur der Plan.
-      </p>
+      <h3>[Unterabschnitt 1]</h3>
+      <p>[Fachtext, 150–400 Wörter gesamt, klar und präzise.]</p>
 
+      <!-- Callout-Typen: callout-info | callout-warn | callout-magic | callout-tip -->
       <div class="callout callout-magic">
-        <strong>🪄 Analogy aus OOPoria:</strong>
-        Ein Schmied hat den Plan für einen magischen Schild.
-        Der Plan beschreibt: Material, Größe, Zauber.
-        Erst wenn der Schmied nach Plan arbeitet, entsteht ein echter Schild – ein <em>Objekt</em>.
+        <strong>🪄 Analogie:</strong> [Bezug zur Spielwelt OOPoria]
       </div>
 
-      <h3>Was ist ein Objekt?</h3>
-      <p>
-        Ein <strong>Objekt</strong> ist eine konkrete Instanz einer Klasse. Wenn du in Java
-        <code>new TutHor("Aric")</code> schreibst, erschaffst du ein echtes Objekt im Speicher.
-        Dieses Objekt hat eigene Werte für alle Attribute – völlig unabhängig von anderen Objekten.
-      </p>
-
-      <h3>Attribute und Zugriffsmodifikatoren</h3>
-      <p>
-        Attribute speichern den Zustand eines Objekts. Mit <code>private</code> schützt du sie
-        vor dem direkten Zugriff von außen – das nennt man <strong>Kapselung</strong>.
-        Zugriff von außen erfolgt dann nur über Methoden (<em>Getter / Setter</em>).
-      </p>
-
-      <div class="callout callout-info">
-        <strong>ℹ️ Faustregel:</strong>
-        Attribute grundsätzlich <code>private</code>, Methoden nach Bedarf <code>public</code>.
-      </div>
-
-      <h3>Der Konstruktor</h3>
-      <p>
-        Der <strong>Konstruktor</strong> ist eine spezielle Methode, die beim Erzeugen eines
-        Objekts aufgerufen wird. Er trägt denselben Namen wie die Klasse und hat keinen Rückgabetyp.
-        Im Konstruktor werden die Attribute mit Startwerten belegt.
-      </p>
+      <h3>[Unterabschnitt 2]</h3>
+      <p>[Weiterer Fachtext.]</p>
 
       <div class="callout callout-warn">
-        <strong>⚠️ Häufiger Fehler:</strong>
-        <code>name = name;</code> weist den Parameter sich selbst zu – das Attribut bleibt
-        unverändert! Korrekt: <code>this.name = name;</code>
+        <strong>⚠️ Häufiger Fehler:</strong> [Kurzer Hinweis auf typischen Fehler]
       </div>
     </section>
 
-    <!-- ── 7. CODEBEISPIEL ──────────────────────────────────────── -->
+    <!-- ════════ [7] CODEBEISPIEL ════════════════════════════════ -->
     <section id="code">
       <h2><span class="section-icon">💻</span> Codebeispiel</h2>
 
@@ -187,37 +125,20 @@
           <span class="code-lang">Java</span>
           <button class="copy-btn" type="button">Kopieren</button>
         </div>
-        <!-- data-lang="java" aktiviert das Syntax-Highlighting in default.js -->
-        <pre class="code-content" data-lang="java">public class TutHor {
+        <!--
+          data-lang="java"  →  aktiviert Syntax-Highlighting in default.js
+          Inhalt als reinen Text schreiben, KEIN manuelles HTML-Escaping nötig.
+        -->
+        <pre class="code-content" data-lang="java">public class Beispiel {
 
-    // Attribute (Eigenschaften des Helden)
     private String name;
-    private int hp;
 
-    // Konstruktor – wird beim Erzeugen eines Objekts aufgerufen
-    public TutHor(String name) {
-        this.name = name;   // 'this' verweist auf das aktuelle Objekt
-        this.hp   = 100;    // Startwert für Lebenspunkte
+    public Beispiel(String name) {
+        this.name = name; // this unterscheidet Attribut von Parameter
     }
 
-    // Getter-Methoden – ermöglichen Lesezugriff von außen
     public String getName() {
         return name;
-    }
-
-    public int getHP() {
-        return hp;
-    }
-
-    @Override
-    public String toString() {
-        return name + " (HP: " + hp + ")";
-    }
-
-    // Hauptprogramm zum Testen
-    public static void main(String[] args) {
-        TutHor meinHeld = new TutHor("Aric");
-        System.out.println(meinHeld); // Ausgabe: Aric (HP: 100)
     }
 }</pre>
       </div>
@@ -225,69 +146,46 @@
 
     <hr class="divider">
 
-    <!-- ── 8. AUFGABE 1 ─────────────────────────────────────────── -->
+    <!-- ════════ [8] AUFGABE 1 ═══════════════════════════════════ -->
     <section id="task1">
       <h2><span class="section-icon">⚔️</span> Aufgaben</h2>
 
+      <!-- task-number Klassen: easy (grün) | medium (orange) | hard (rot) -->
       <div class="task-section">
         <div class="task-header">
           <span class="task-number easy">1</span>
-          <span class="task-title">Die Grundbausteine</span>
+          <span class="task-title">[Aufgabentitel] (leicht)</span>
           <span class="task-xp">20 XP</span>
         </div>
         <div class="task-body">
           <span class="task-type-badge">Multiple Choice · Quiz</span>
-          <p>
-            TutHor soll in der Spielwelt existieren. Welche Attribute braucht er mindestens –
-            und mit welchem Zugriffsmodifikator werden sie deklariert?
-          </p>
-          <ul>
-            <li>Welchen Zugriffsmodifikator verwenden Attribute in der Regel?</li>
-            <li>Was ist der Unterschied zwischen einem Attribut und einer lokalen Variable?</li>
-            <li>Warum ist <code>private</code> sinnvoll?</li>
-          </ul>
-          <div class="callout callout-tip" style="margin-top:14px; font-size:13px;">
-            <strong>📌 Hinweis (Moodle):</strong>
-            Diese Aufgabe wird als <em>Quiz</em> in Moodle konfiguriert.
-            Die Quizfragen befinden sich in <code>quizzes/L01-quiz.xml</code>.
-          </div>
+          <p>[Aufgabenstellung. Wird als Moodle-Quiz konfiguriert → quizzes/LXX-quiz.xml]</p>
         </div>
       </div>
 
-      <!-- ── 9. AUFGABE 2 ───────────────────────────────────────── -->
+      <!-- ════════ [9] AUFGABE 2 ═══════════════════════════════ -->
       <div class="task-section" id="task2">
         <div class="task-header">
           <span class="task-number medium">2</span>
-          <span class="task-title">Der Erschaffungszauber</span>
+          <span class="task-title">[Aufgabentitel] (mittel)</span>
           <span class="task-xp">30 XP</span>
         </div>
         <div class="task-body">
           <span class="task-type-badge">Code Assignment</span>
-          <p>
-            Implementiere die Klasse <code>TutHor</code> mit den Attributen <code>name</code>
-            (String) und <code>hp</code> (int). Schreibe einen Konstruktor, der <code>name</code>
-            als Parameter entgegennimmt und <code>hp</code> mit 100 initialisiert.
-          </p>
-          <p>
-            Füge außerdem je eine Getter-Methode für <code>name</code> und <code>hp</code> hinzu.
-          </p>
-          <div class="callout callout-tip" style="font-size:13px;">
-            <strong>📌 Abgabe (Moodle):</strong>
-            Als Assignment hochladen – <code>.java</code>-Datei, kompilierbar mit JDK ≥ 11.
-          </div>
+          <p>[Aufgabenstellung. Abgabe als .java-Datei über Moodle Assignment.]</p>
         </div>
       </div>
 
-      <!-- ── 10. AUFGABE 3 ──────────────────────────────────────── -->
+      <!-- ════════ [10] AUFGABE 3 ══════════════════════════════ -->
       <div class="task-section" id="task3">
         <div class="task-header">
           <span class="task-number hard">3</span>
-          <span class="task-title">Der Fehler-Kobold</span>
+          <span class="task-title">[Aufgabentitel] – Fehlersuche</span>
           <span class="task-xp">25 XP</span>
         </div>
         <div class="task-body">
           <span class="task-type-badge">Fehlersuche</span>
-          <p>Im folgenden Konstruktor steckt ein Fehler. Finde ihn und erkläre, warum er falsch ist:</p>
+          <p>[Aufgabenstellung. Fehlerhaften Code zeigen:]</p>
 
           <div class="code-block-wrap">
             <div class="code-block-header">
@@ -299,118 +197,62 @@
               <span class="code-lang">Java – Fehlerhafte Version</span>
               <button class="copy-btn" type="button">Kopieren</button>
             </div>
-            <pre class="code-content" data-lang="java">public TutHor(String name) {
-    name = name;    // ← Fehler hier!
-    hp   = 100;
-}</pre>
+            <pre class="code-content" data-lang="java">// Fehlerhafter Code hier einfügen</pre>
           </div>
-
-          <p style="margin-top:12px;">Schreibe die korrigierte Version und erläutere, was <code>this</code> bewirkt.</p>
         </div>
       </div>
     </section>
 
-    <!-- ── 11. BONUSQUEST ───────────────────────────────────────── -->
+    <!-- ════════ [11] BONUSQUEST ══════════════════════════════════ -->
     <section id="bonus">
       <h2><span class="section-icon">⭐</span> Bonusquest</h2>
-
       <div class="bonus-section">
-        <h3 style="color: var(--gold); margin-top:0;">Ein Gegner entsteht (20 XP)</h3>
-        <p>
-          OOPoria braucht nicht nur Helden – es braucht auch Gegner!
-          Erstelle eine zweite Klasse <code>BugDrache</code> mit folgenden Attributen:
-        </p>
-        <ul>
-          <li><code>name</code> (String)</li>
-          <li><code>level</code> (int)</li>
-          <li><code>angriff</code> (int)</li>
-        </ul>
-        <p>
-          Schreibe einen Konstruktor und eine <code>toString()</code>-Methode.
-          Erzeuge in der <code>main</code>-Methode je ein Objekt von <code>TutHor</code>
-          und <code>BugDrache</code> und gib beide aus.
-        </p>
-        <div class="callout callout-magic" style="margin-top:16px; font-size:13px;">
-          <strong>+15 XP Bonus</strong> für eine kreative Story-Ausgabe auf der Konsole!
+        <h3 style="color:var(--gold); margin-top:0;">[Bonustitel] (20 XP)</h3>
+        <p>[Erweiterungsaufgabe – optional, für schnelle Lernende.]</p>
+        <div class="callout callout-magic" style="font-size:13px;">
+          <strong>+15 XP Bonus</strong> für [kreatives Zusatzkriterium].
         </div>
       </div>
     </section>
 
     <hr class="divider">
 
-    <!-- ── 12. HÄUFIGE FEHLER (Accordion) ───────────────────────── -->
+    <!-- ════════ [12] HÄUFIGE FEHLER ═════════════════════════════ -->
     <section id="errors">
       <h2><span class="section-icon">⚠️</span> Häufige Fehler</h2>
-
       <div class="accordion">
-        <button class="accordion-trigger" type="button" aria-expanded="false">
+        <button class="accordion-trigger" type="button">
           <span class="acc-icon">🐛</span>
-          <span class="acc-label">Typische Fehler bei Klassen und Objekten</span>
+          <span class="acc-label">Typische Fehler – aufklappen</span>
           <span class="acc-arrow">▼</span>
         </button>
         <div class="accordion-body">
           <ul class="error-list">
-            <li>
-              <strong>Attribute lokal statt als Klassenfeld deklariert</strong> –
-              Lokale Variablen im Konstruktor gehören nicht zur Klasse und sind nach dem
-              Methodenaufruf verloren.
-            </li>
-            <li>
-              <strong><code>this</code> vergessen</strong> –
-              Wenn Parameter und Attribut denselben Namen haben, muss <code>this.name</code>
-              das Attribut ansprechen.
-            </li>
-            <li>
-              <strong>Konstruktorname stimmt nicht mit Klassenname überein</strong> –
-              Java erkennt keinen Konstruktor ohne exakt übereinstimmenden Namen.
-            </li>
-            <li>
-              <strong><code>private</code> und <code>public</code> verwechselt</strong> –
-              Attribute sollten <code>private</code> sein; öffentliche Zugriffe laufen
-              über Methoden.
-            </li>
-            <li>
-              <strong>Objekt ohne <code>new</code> erzeugen wollen</strong> –
-              <code>TutHor held = TutHor("Aric");</code> ist kein gültiges Java.
-            </li>
+            <li>[Fehler 1 – Beschreibung und Korrektur]</li>
+            <li>[Fehler 2]</li>
+            <li>[Fehler 3]</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- ── 13. REFLEXION (Accordion) ────────────────────────────── -->
+    <!-- ════════ [13] REFLEXION ═══════════════════════════════════ -->
     <section id="reflection">
       <h2><span class="section-icon">🔮</span> Reflexion &amp; Zusammenfassung</h2>
-
       <div class="accordion">
-        <button class="accordion-trigger" type="button" aria-expanded="false">
+        <button class="accordion-trigger" type="button">
           <span class="acc-icon">💡</span>
-          <span class="acc-label">Was habe ich in dieser Quest gelernt?</span>
+          <span class="acc-label">Was habe ich gelernt? – aufklappen</span>
           <span class="acc-arrow">▼</span>
         </button>
         <div class="accordion-body">
           <div class="reflection-body">
-            <p>
-              Eine <strong>Klasse</strong> ist ein Bauplan für Objekte. Sie enthält Attribute
-              (Zustand) und Methoden (Verhalten). Ein <strong>Objekt</strong> ist eine konkrete
-              Instanz dieser Klasse – erzeugt mit <code>new</code>.
-            </p>
-            <p>
-              Der <strong>Konstruktor</strong> initialisiert das Objekt beim Erzeugen.
-              <code>this</code> unterscheidet das Attribut vom gleichnamigen Parameter.
-              <code>private</code> schützt Attribute vor direktem Zugriff von außen – das ist
-              <strong>Kapselung</strong>.
-            </p>
+            <p>[Kurze Zusammenfassung der Kernkonzepte in 2–4 Sätzen.]</p>
             <table>
-              <thead>
-                <tr><th>Begriff</th><th>Bedeutung</th></tr>
-              </thead>
+              <thead><tr><th>Begriff</th><th>Bedeutung</th></tr></thead>
               <tbody>
-                <tr><td><code>class</code></td><td>Bauplan für Objekte</td></tr>
-                <tr><td><code>new</code></td><td>Erzeugt ein Objekt im Speicher</td></tr>
-                <tr><td>Konstruktor</td><td>Initialisiert das Objekt</td></tr>
-                <tr><td><code>this</code></td><td>Verweist auf das aktuelle Objekt</td></tr>
-                <tr><td><code>private</code></td><td>Kapselung – kein Direktzugriff von außen</td></tr>
+                <tr><td><code>[Begriff 1]</code></td><td>[Erklärung]</td></tr>
+                <tr><td><code>[Begriff 2]</code></td><td>[Erklärung]</td></tr>
               </tbody>
             </table>
           </div>
@@ -418,29 +260,26 @@
       </div>
     </section>
 
-    <!-- ── 14. AUSBLICK ──────────────────────────────────────────── -->
+    <!-- ════════ [14] AUSBLICK ════════════════════════════════════ -->
     <div class="outlook-section">
       <span class="outlook-arrow">➡️</span>
       <div class="outlook-text">
         <strong>Nächste Quest</strong>
-        <p style="margin:0; font-size:15px;">
-          <em>TutHors erste Fähigkeiten</em> – In Lektion 2 lernt dein Held Methoden kennen:
-          Er wird angreifen, heilen und sprechen können. Das Abenteuer von OOPoria geht weiter!
-        </p>
+        <p style="margin:0;">[Vorschau auf Lektion N+1 mit Story-Brücke.]</p>
       </div>
     </div>
 
-  </main><!-- /.quest-body -->
+  </main>
 
   <footer class="quest-footer">
-    TutHor rettet OOPoria &nbsp;·&nbsp; Lektion 1 von 11 &nbsp;·&nbsp; 50 XP
+    TutHor rettet OOPoria &nbsp;·&nbsp; Lektion XX von 11 &nbsp;·&nbsp; XX XP
   </footer>
 
 </div><!-- /.ooporia-page -->
 
 <!--
-  Entwicklung: externes JS
-  Produktion:  Inhalt von default.js vollständig hier einfügen:
+  Entwicklung:  externes JS (diese Datei)
+  Produktion:   Inhalt von default.js vollständig hier einfügen:
   <script> … </script>
 -->
 <script src="default.js"></script>
